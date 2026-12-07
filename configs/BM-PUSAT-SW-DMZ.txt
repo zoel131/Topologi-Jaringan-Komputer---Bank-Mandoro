@@ -1,0 +1,74 @@
+! ============================================================
+! BANK MANDORO - KANTOR PUSAT
+! Device: BM-PUSAT-SW-DMZ (Cisco 2960-24TT)
+! Role: Switch DMZ (ASA1 Gi1/2 <-> Web/Internet/Mobile Banking)
+! ============================================================
+hostname BM-PUSAT-SW-DMZ
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO. #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+spanning-tree mode rapid-pvst
+!
+vlan 150
+ name DMZ
+exit
+!
+interface Vlan150
+ ip address 10.0.150.2 255.255.255.0
+ no shutdown
+!
+ip default-gateway 10.0.150.1
+!
+interface GigabitEthernet0/1
+ description KE-BM-PUSAT-ASA1-Gi1/2-DMZ
+ switchport mode access
+ switchport access vlan 150
+ spanning-tree portfast
+ no shutdown
+!
+interface FastEthernet0/1
+ description KE-BM-PUSAT-SRV-WEB
+ switchport mode access
+ switchport access vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface range FastEthernet0/2 - 24
+ description UNUSED
+ shutdown
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ shutdown
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

@@ -1,0 +1,44 @@
+! ============================================================
+! BANK MANDORO - EKSTERNAL
+! Device: BM-EXT-ISP-RTR (Cisco 2911)
+! Role: Simulasi Router ISP (ISP1 Utama, ISP2 Cadangan, Nasabah Luar)
+! ============================================================
+hostname BM-EXT-ISP-RTR
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Router Simulasi ISP BANK MANDORO. #
+!
+ip domain-name isp.mandoro.net
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+interface GigabitEthernet0/0
+ description KE-BM-PUSAT-R1-Gi0/0-ISP1
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description KE-BM-PUSAT-R2-Gi0/0-ISP2
+ ip address 198.51.100.1 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description KE-SIMULASI-NASABAH-LUAR
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+!
+! Routing ke IP Publik Web Banking DMZ via ISP1 (utama) & ISP2 (backup)
+ip route 203.0.113.10 255.255.255.255 203.0.113.2
+ip route 198.51.100.10 255.255.255.255 198.51.100.2
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

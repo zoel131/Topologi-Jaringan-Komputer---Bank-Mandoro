@@ -1,0 +1,142 @@
+! ============================================================
+! BANK MANDORO - KANTOR PUSAT
+! Device: BM-PUSAT-SW-SRV (Cisco 2960-24TT)
+! Role: Access Switch Data Center / Server Farm, CME1, WLC1, ASA Inside
+! ============================================================
+hostname BM-PUSAT-SW-SRV
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO. #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+spanning-tree mode rapid-pvst
+!
+ip dhcp snooping
+no ip dhcp snooping information option
+ip dhcp snooping vlan 100
+!
+vlan 60
+ name VOIP
+vlan 80
+ name WIFI_GUEST
+vlan 90
+ name MANAGEMENT
+vlan 99
+ name NATIVE
+vlan 100
+ name SERVER
+vlan 110
+ name DIREKSI
+vlan 250
+ name TRANSIT_ASA_IN
+exit
+!
+interface Vlan90
+ ip address 10.0.90.11 255.255.255.0
+ no shutdown
+!
+ip default-gateway 10.0.90.1
+!
+! --- Dual Uplink Trunk ke CORE1 & CORE2 ---
+interface GigabitEthernet0/1
+ description TRUNK-KE-CORE1-Gi0/2
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description TRUNK-KE-CORE2-Gi0/2
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ no shutdown
+!
+! --- Fa0/1: DHCP/DNS Server (Trusted untuk DHCP Snooping) ---
+interface FastEthernet0/1
+ description SRV-DHCPDNS
+ switchport mode access
+ switchport access vlan 100
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip dhcp snooping trust
+ no shutdown
+!
+! --- Fa0/2 - Fa0/8: Server Inti (CORE, DB, ATMSW, MAIL, FILE, SYSLOG, BACKUP) ---
+interface range FastEthernet0/2 - 8
+ description SERVER-DC-INTI
+ switchport mode access
+ switchport access vlan 100
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- Fa0/9: CME1 (CallManager Express) ---
+interface FastEthernet0/9
+ description KE-BM-PUSAT-CME1-Fa0/0
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Fa0/10: WLC1 (Trunk Management & Wireless VLANs) ---
+interface FastEthernet0/10
+ description TRUNK-KE-BM-PUSAT-WLC1-Gi1
+ switchport mode trunk
+ switchport trunk native vlan 90
+ switchport trunk allowed vlan 80,90,110
+ ip dhcp snooping trust
+ no shutdown
+!
+! --- Fa0/11: ASA1 Inside ---
+interface FastEthernet0/11
+ description KE-BM-PUSAT-ASA1-Gi1/1-INSIDE
+ switchport mode access
+ switchport access vlan 250
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!
+! --- Shutdown Port Tidak Terpakai ---
+interface range FastEthernet0/12 - 24
+ description UNUSED
+ shutdown
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.1.90.0 0.0.0.255
+access-list 99 permit 10.2.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 permit 10.4.90.0 0.0.0.255
+access-list 99 permit 10.5.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

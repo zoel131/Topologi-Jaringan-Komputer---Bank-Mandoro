@@ -1,0 +1,285 @@
+! ============================================================
+! BANK MANDORO - TEMPLATE CABANG (Gunungkidul)
+! Device: BM-GK-DIST1 (Cisco 3560-24PS)
+! Role: L3 Distribusi 1 (STP Root Primary, HSRP Active, OSPF)
+! ============================================================
+hostname BM-GK-DIST1
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO (Gunungkidul). #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+ip routing
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name TELLER
+vlan 20
+ name CS
+vlan 30
+ name KREDIT_MKT
+vlan 40
+ name KEPALA_CABANG
+vlan 50
+ name CCTV
+vlan 60
+ name VOIP
+vlan 70
+ name PRINTER
+vlan 80
+ name WIFI_GUEST
+vlan 85
+ name ATM_CDM
+vlan 90
+ name MANAGEMENT
+vlan 99
+ name NATIVE
+exit
+!
+spanning-tree vlan 10,20,30,40,50,60,70,80,85,90,99 priority 4096
+!
+! --- EtherChannel LACP ke DIST2 ---
+interface range FastEthernet0/23 - 24
+ description LACP-KE-GK-DIST2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ channel-group 1 mode active
+ no shutdown
+!
+interface Port-channel1
+ description PO1-DIST1-DIST2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+!
+! --- Uplink L3 ke BM-GK-R1 ---
+interface GigabitEthernet0/1
+ description P2P-KE-GK-R1-Gi0/0
+ no switchport
+ ip address 10.3.250.2 255.255.255.252
+ no shutdown
+!
+! --- Trunk ke Access Switch FO & BO ---
+interface GigabitEthernet0/2
+ description TRUNK-KE-GK-SW-FO-Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ no shutdown
+!
+interface FastEthernet0/1
+ description TRUNK-KE-GK-SW-BO-Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ no shutdown
+!
+! --- Shutdown Port Tidak Terpakai ---
+interface range FastEthernet0/2 - 22
+ description UNUSED
+ shutdown
+!
+! --- Loopback OSPF Router-ID ---
+interface Loopback0
+ ip address 10.3.254.2 255.255.255.255
+!
+! --- ACL Keamanan Antar-VLAN Cabang ---
+ip access-list extended ACL-VLAN80-GUEST
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit udp 10.3.80.0 0.0.0.255 host 10.0.100.10 eq domain
+ permit tcp 10.3.80.0 0.0.0.255 host 10.0.150.10 eq www
+ permit tcp 10.3.80.0 0.0.0.255 host 10.0.150.10 eq 443
+ permit icmp 10.3.80.0 0.0.0.255 host 10.3.80.1
+ deny ip 10.3.80.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit ip 10.3.80.0 0.0.0.255 any
+!
+ip access-list extended ACL-VLAN50-CCTV
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit ip 10.3.50.0 0.0.0.255 10.3.50.0 0.0.0.255
+ permit ip 10.3.50.0 0.0.0.255 10.0.120.0 0.0.0.255
+ deny ip 10.3.50.0 0.0.0.255 10.0.100.0 0.0.0.255
+ deny ip any any
+!
+ip access-list extended ACL-VLAN70-PRINTER
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ deny ip 10.3.70.0 0.0.0.255 10.0.100.0 0.0.0.255
+ permit ip 10.3.70.0 0.0.0.255 10.3.0.0 0.0.255.255
+ permit ip 10.3.70.0 0.0.0.255 10.0.120.0 0.0.0.255
+ deny ip any any
+!
+ip access-list extended ACL-VLAN20-CS
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit udp 10.3.20.0 0.0.0.255 host 10.0.100.10 eq domain
+ permit icmp 10.3.20.0 0.0.0.255 host 10.0.100.10
+ permit tcp 10.3.20.0 0.0.0.255 host 10.0.100.20 eq www
+ permit tcp 10.3.20.0 0.0.0.255 host 10.0.100.20 eq 443
+ permit tcp 10.3.20.0 0.0.0.255 host 10.0.100.20 eq 8443
+ permit icmp 10.3.20.0 0.0.0.255 host 10.0.100.20
+ permit ip 10.3.20.0 0.0.0.255 10.3.70.0 0.0.0.255
+ permit ip 10.3.20.0 0.0.0.255 10.3.20.0 0.0.0.255
+ deny ip 10.3.20.0 0.0.0.255 10.3.40.0 0.0.0.255
+ deny ip 10.3.20.0 0.0.0.255 10.0.110.0 0.0.0.255
+ deny ip 10.3.20.0 0.0.0.255 10.0.130.0 0.0.0.255
+ deny ip 10.3.20.0 0.0.0.255 10.0.120.0 0.0.0.255
+ deny ip 10.3.20.0 0.0.0.255 10.0.100.0 0.0.0.255
+ permit icmp 10.3.20.0 0.0.0.255 host 10.3.20.1
+ deny ip any any
+!
+ip access-list extended ACL-VLAN85-ATM
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit ip 10.3.85.0 0.0.0.255 host 10.0.100.30
+ permit icmp 10.3.85.0 0.0.0.255 host 10.3.85.1
+ deny ip any any
+!
+exit
+!
+! --- SVI & HSRP v2 (Active .2, VIP .1, Priority 110, Preempt) ---
+interface Vlan10
+ description GW-TELLER
+ ip address 10.3.10.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ standby version 2
+ standby 10 ip 10.3.10.1
+ standby 10 priority 110
+ standby 10 preempt
+ no shutdown
+!
+interface Vlan20
+ description GW-CS
+ ip address 10.3.20.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ ip access-group ACL-VLAN20-CS in
+ standby version 2
+ standby 20 ip 10.3.20.1
+ standby 20 priority 110
+ standby 20 preempt
+ no shutdown
+!
+interface Vlan30
+ description GW-KREDIT-MKT
+ ip address 10.3.30.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ standby version 2
+ standby 30 ip 10.3.30.1
+ standby 30 priority 110
+ standby 30 preempt
+ no shutdown
+!
+interface Vlan40
+ description GW-KEPALA-CABANG
+ ip address 10.3.40.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ standby version 2
+ standby 40 ip 10.3.40.1
+ standby 40 priority 110
+ standby 40 preempt
+ no shutdown
+!
+interface Vlan50
+ description GW-CCTV-VAULT
+ ip address 10.3.50.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ ip access-group ACL-VLAN50-CCTV in
+ standby version 2
+ standby 50 ip 10.3.50.1
+ standby 50 priority 110
+ standby 50 preempt
+ no shutdown
+!
+interface Vlan60
+ description GW-VOIP
+ ip address 10.3.60.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ standby version 2
+ standby 60 ip 10.3.60.1
+ standby 60 priority 110
+ standby 60 preempt
+ no shutdown
+!
+interface Vlan70
+ description GW-PRINTER
+ ip address 10.3.70.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ ip access-group ACL-VLAN70-PRINTER in
+ standby version 2
+ standby 70 ip 10.3.70.1
+ standby 70 priority 110
+ standby 70 preempt
+ no shutdown
+!
+interface Vlan80
+ description GW-WIFI-GUEST
+ ip address 10.3.80.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ ip access-group ACL-VLAN80-GUEST in
+ standby version 2
+ standby 80 ip 10.3.80.1
+ standby 80 priority 110
+ standby 80 preempt
+ no shutdown
+!
+interface Vlan85
+ description GW-ATM-CDM
+ ip address 10.3.85.2 255.255.255.0
+ ip helper-address 10.3.254.1
+ ip access-group ACL-VLAN85-ATM in
+ standby version 2
+ standby 85 ip 10.3.85.1
+ standby 85 priority 110
+ standby 85 preempt
+ no shutdown
+!
+interface Vlan90
+ description GW-MANAGEMENT
+ ip address 10.3.90.2 255.255.255.0
+ standby version 2
+ standby 90 ip 10.3.90.1
+ standby 90 priority 110
+ standby 90 preempt
+ no shutdown
+!
+exit
+!
+! --- OSPF Area 0 ---
+router ospf 1
+ router-id 10.3.254.2
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ no passive-interface Vlan90
+ network 10.3.0.0 0.0.255.255 area 0
+exit
+!
+! --- Hardening SSH & Syslog ---
+logging host 10.0.100.33
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

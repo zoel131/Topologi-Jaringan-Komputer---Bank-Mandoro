@@ -1,0 +1,75 @@
+{
+  "bank_name": "BANK MANDORO",
+  "domain": "bankmandoro.co.id",
+  "cme_tftp_ip": "10.0.60.10",
+  "dns_server_ip": "10.0.100.10",
+  "syslog_server_ip": "10.0.100.33",
+  "roles": ["R1", "DIST1", "DIST2", "SW-FO", "SW-BO"],
+  "branches": [
+    {
+      "branch_id": 1,
+      "branch_code": "SLM",
+      "branch_name": "Sleman",
+      "net_octet": 1,
+      "wan_primary_net": "10.255.1.0",
+      "wan_primary_ip": "10.255.1.2",
+      "wan_backup_net": "10.255.1.4",
+      "wan_backup_ip": "10.255.1.6",
+      "pusat_r1_port": "Serial0/0/0",
+      "pusat_r2_port": "Serial0/0/0",
+      "canvas_offset": [0, 0]
+    },
+    {
+      "branch_id": 2,
+      "branch_code": "BTL",
+      "branch_name": "Bantul",
+      "net_octet": 2,
+      "wan_primary_net": "10.255.2.0",
+      "wan_primary_ip": "10.255.2.2",
+      "wan_backup_net": "10.255.2.4",
+      "wan_backup_ip": "10.255.2.6",
+      "pusat_r1_port": "Serial0/0/1",
+      "pusat_r2_port": "Serial0/0/1",
+      "canvas_offset": [1540, 0]
+    },
+    {
+      "branch_id": 3,
+      "branch_code": "GK",
+      "branch_name": "Gunungkidul",
+      "net_octet": 3,
+      "wan_primary_net": "10.255.3.0",
+      "wan_primary_ip": "10.255.3.2",
+      "wan_backup_net": "10.255.3.4",
+      "wan_backup_ip": "10.255.3.6",
+      "pusat_r1_port": "Serial0/1/0",
+      "pusat_r2_port": "Serial0/1/0",
+      "canvas_offset": [0, 500]
+    },
+    {
+      "branch_id": 4,
+      "branch_code": "KP",
+      "branch_name": "Kulon Progo",
+      "net_octet": 4,
+      "wan_primary_net": "10.255.4.0",
+      "wan_primary_ip": "10.255.4.2",
+      "wan_backup_net": "10.255.4.4",
+      "wan_backup_ip": "10.255.4.6",
+      "pusat_r1_port": "Serial0/1/1",
+      "pusat_r2_port": "Serial0/1/1",
+      "canvas_offset": [1540, 500]
+    },
+    {
+      "branch_id": 5,
+      "branch_code": "YK",
+      "branch_name": "Kota Yogyakarta",
+      "net_octet": 5,
+      "wan_primary_net": "10.255.5.0",
+      "wan_primary_ip": "10.255.5.2",
+      "wan_backup_net": "10.255.5.4",
+      "wan_backup_ip": "10.255.5.6",
+      "pusat_r1_port": "Serial0/2/0",
+      "pusat_r2_port": "Serial0/2/0",
+      "canvas_offset": [0, 1000]
+    }
+  ]
+}

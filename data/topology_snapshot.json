@@ -1,0 +1,2748 @@
+{
+  "project": "BANK MANDORO",
+  "device_count": 189,
+  "wired_link_count": 216,
+  "wireless_antenna_links": 12,
+  "devices": [
+    {
+      "name": "BM-PUSAT-CORE1",
+      "model": "3560-24PS",
+      "x": 1710,
+      "y": 765
+    },
+    {
+      "name": "BM-PUSAT-CORE2",
+      "model": "3560-24PS",
+      "x": 2010,
+      "y": 765
+    },
+    {
+      "name": "BM-PUSAT-R1",
+      "model": "2911",
+      "x": 1560,
+      "y": 650,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1",
+        "Serial0/1/0",
+        "Serial0/1/1",
+        "Serial0/2/0",
+        "Serial0/2/1"
+      ]
+    },
+    {
+      "name": "BM-PUSAT-R2",
+      "model": "2911",
+      "x": 1800,
+      "y": 650,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1",
+        "Serial0/1/0",
+        "Serial0/1/1",
+        "Serial0/2/0",
+        "Serial0/2/1"
+      ]
+    },
+    {
+      "name": "BM-PUSAT-ASA1",
+      "model": "5506-X",
+      "x": 2220,
+      "y": 650
+    },
+    {
+      "name": "BM-PUSAT-CME1",
+      "model": "2811",
+      "x": 2620,
+      "y": 880
+    },
+    {
+      "name": "BM-PUSAT-WLC1",
+      "model": "WLC-2504",
+      "x": 2950,
+      "y": 880
+    },
+    {
+      "name": "BM-PUSAT-SW-SRV",
+      "model": "2960-24TT",
+      "x": 2785,
+      "y": 780
+    },
+    {
+      "name": "BM-PUSAT-SW-OPS",
+      "model": "2960-24TT",
+      "x": 1500,
+      "y": 880
+    },
+    {
+      "name": "BM-PUSAT-SW-CORP",
+      "model": "2960-24TT",
+      "x": 1860,
+      "y": 880
+    },
+    {
+      "name": "BM-PUSAT-SW-ITSEC",
+      "model": "2960-24TT",
+      "x": 2220,
+      "y": 880
+    },
+    {
+      "name": "BM-PUSAT-SW-DMZ",
+      "model": "2960-24TT",
+      "x": 2400,
+      "y": 650
+    },
+    {
+      "name": "BM-PUSAT-SW-EDGE",
+      "model": "2960-24TT",
+      "x": 2040,
+      "y": 650
+    },
+    {
+      "name": "BM-EXT-ISP-RTR",
+      "model": "2911",
+      "x": 1660,
+      "y": 230
+    },
+    {
+      "name": "BM-EXT-INTERBANK",
+      "model": "2911",
+      "x": 2160,
+      "y": 230,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1"
+      ]
+    },
+    {
+      "name": "BM-EXT-SW-IB",
+      "model": "2960-24TT",
+      "x": 2400,
+      "y": 230
+    },
+    {
+      "name": "BM-PUSAT-SRV-DHCPDNS",
+      "model": "Server-PT",
+      "x": 2590,
+      "y": 995,
+      "ip": "10.0.100.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-CORE",
+      "model": "Server-PT",
+      "x": 2720,
+      "y": 995,
+      "ip": "10.0.100.20",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-DB",
+      "model": "Server-PT",
+      "x": 2850,
+      "y": 995,
+      "ip": "10.0.100.21",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-ATMSW",
+      "model": "Server-PT",
+      "x": 2980,
+      "y": 995,
+      "ip": "10.0.100.30",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-MAIL",
+      "model": "Server-PT",
+      "x": 2590,
+      "y": 1110,
+      "ip": "10.0.100.31",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-FILE",
+      "model": "Server-PT",
+      "x": 2720,
+      "y": 1110,
+      "ip": "10.0.100.32",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-SYSLOG",
+      "model": "Server-PT",
+      "x": 2850,
+      "y": 1110,
+      "ip": "10.0.100.33",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-BACKUP",
+      "model": "Server-PT",
+      "x": 2980,
+      "y": 1110,
+      "ip": "10.0.100.34",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-SRV-WEB",
+      "model": "Server-PT",
+      "x": 2580,
+      "y": 650,
+      "ip": "10.0.150.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-PUSAT-NVR1",
+      "model": "Server-PT",
+      "x": 2360,
+      "y": 985,
+      "ip": "10.0.50.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-EXT-NASABAH",
+      "model": "PC-PT",
+      "x": 1440,
+      "y": 180,
+      "ip": "192.0.2.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-EXT-SRV-BIFAST",
+      "model": "Server-PT",
+      "x": 2620,
+      "y": 160,
+      "ip": "172.16.100.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-EXT-BIFAST",
+      "model": "Cloud-PT",
+      "x": 2860,
+      "y": 140
+    },
+    {
+      "name": "BM-EXT-CARDNET",
+      "model": "Cloud-PT",
+      "x": 2860,
+      "y": 225
+    },
+    {
+      "name": "BM-EXT-ATMBERSAMA",
+      "model": "Cloud-PT",
+      "x": 2860,
+      "y": 305
+    },
+    {
+      "name": "BM-PUSAT-PC-TELLER1",
+      "model": "PC-PT",
+      "x": 1380,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PC-TELLER2",
+      "model": "PC-PT",
+      "x": 1495,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PC-CS1",
+      "model": "PC-PT",
+      "x": 1610,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PC-CS2",
+      "model": "PC-PT",
+      "x": 1380,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-PH-CS1",
+      "model": "7960",
+      "x": 1495,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-PRT-TELLER1",
+      "model": "Printer-PT",
+      "x": 1610,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-PRT-CS1",
+      "model": "Printer-PT",
+      "x": 1495,
+      "y": 1175
+    },
+    {
+      "name": "BM-PUSAT-PC-DIREKSI",
+      "model": "PC-PT",
+      "x": 1755,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PH-DIREKSI",
+      "model": "7960",
+      "x": 1870,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-PRT-DIREKSI",
+      "model": "Printer-PT",
+      "x": 1985,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-PC-KREDIT1",
+      "model": "PC-PT",
+      "x": 1870,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PC-KEU1",
+      "model": "PC-PT",
+      "x": 1985,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PC-HRD1",
+      "model": "PC-PT",
+      "x": 1755,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-PH-RAPAT",
+      "model": "7960",
+      "x": 1755,
+      "y": 1175
+    },
+    {
+      "name": "BM-PUSAT-AP1",
+      "model": "AccessPoint-PT",
+      "x": 1870,
+      "y": 1175
+    },
+    {
+      "name": "BM-PUSAT-LAP-RAPAT",
+      "model": "Laptop-PT",
+      "x": 1985,
+      "y": 1175,
+      "extra_ports": [
+        "Wireless0"
+      ]
+    },
+    {
+      "name": "BM-PUSAT-PC-IT1",
+      "model": "PC-PT",
+      "x": 2130,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-PC-IT2",
+      "model": "PC-PT",
+      "x": 2245,
+      "y": 985
+    },
+    {
+      "name": "BM-PUSAT-CAM1",
+      "model": "PC-PT",
+      "x": 2130,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-CAM2",
+      "model": "PC-PT",
+      "x": 2245,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-RFID1",
+      "model": "WiredEndDevice-PT",
+      "x": 2360,
+      "y": 1080
+    },
+    {
+      "name": "BM-PUSAT-ALARM1",
+      "model": "WiredEndDevice-PT",
+      "x": 2180,
+      "y": 1175
+    },
+    {
+      "name": "BM-PUSAT-PANIC1",
+      "model": "WiredEndDevice-PT",
+      "x": 2310,
+      "y": 1175
+    },
+    {
+      "name": "BM-SLM-R1",
+      "model": "2911",
+      "x": 1155,
+      "y": 2336,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1"
+      ]
+    },
+    {
+      "name": "BM-SLM-DIST1",
+      "model": "3560-24PS",
+      "x": 995,
+      "y": 2416
+    },
+    {
+      "name": "BM-SLM-DIST2",
+      "model": "3560-24PS",
+      "x": 1315,
+      "y": 2416
+    },
+    {
+      "name": "BM-SLM-SW-FO",
+      "model": "2960-24TT",
+      "x": 870,
+      "y": 2501
+    },
+    {
+      "name": "BM-SLM-SW-BO",
+      "model": "2960-24TT",
+      "x": 1445,
+      "y": 2501
+    },
+    {
+      "name": "BM-SLM-PC-TELLER1",
+      "model": "PC-PT",
+      "x": 680,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PC-CS1",
+      "model": "PC-PT",
+      "x": 805,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PH-CS1",
+      "model": "7960",
+      "x": 930,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PRT-STRUK1",
+      "model": "Printer-PT",
+      "x": 1055,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PRT-CS1",
+      "model": "Printer-PT",
+      "x": 680,
+      "y": 2684
+    },
+    {
+      "name": "BM-SLM-ANTREAN1",
+      "model": "PC-PT",
+      "x": 805,
+      "y": 2684
+    },
+    {
+      "name": "BM-SLM-AP-GUEST",
+      "model": "AccessPoint-PT",
+      "x": 1055,
+      "y": 2684
+    },
+    {
+      "name": "BM-SLM-LAP-GUEST",
+      "model": "Laptop-PT",
+      "x": 1055,
+      "y": 2772,
+      "extra_ports": [
+        "Wireless0"
+      ]
+    },
+    {
+      "name": "BM-SLM-ATM1",
+      "model": "PC-PT",
+      "x": 680,
+      "y": 2772
+    },
+    {
+      "name": "BM-SLM-CDM1",
+      "model": "PC-PT",
+      "x": 805,
+      "y": 2772
+    },
+    {
+      "name": "BM-SLM-PC-KACAB",
+      "model": "PC-PT",
+      "x": 1255,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PC-KREDIT1",
+      "model": "PC-PT",
+      "x": 1380,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PC-OPS1",
+      "model": "PC-PT",
+      "x": 1505,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PRT-BO1",
+      "model": "Printer-PT",
+      "x": 1630,
+      "y": 2596
+    },
+    {
+      "name": "BM-SLM-PH-BO1",
+      "model": "7960",
+      "x": 1255,
+      "y": 2684
+    },
+    {
+      "name": "BM-SLM-CAM1",
+      "model": "PC-PT",
+      "x": 1380,
+      "y": 2684
+    },
+    {
+      "name": "BM-SLM-NVR1",
+      "model": "Server-PT",
+      "x": 1505,
+      "y": 2684,
+      "ip": "10.1.50.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-SLM-VAULT-CAM",
+      "model": "PC-PT",
+      "x": 1475,
+      "y": 2772
+    },
+    {
+      "name": "BM-SLM-VAULT-RFID",
+      "model": "WiredEndDevice-PT",
+      "x": 1615,
+      "y": 2772
+    },
+    {
+      "name": "BM-SLM-ALARM1",
+      "model": "WiredEndDevice-PT",
+      "x": 1630,
+      "y": 2684
+    },
+    {
+      "name": "BM-SLM-PANIC1",
+      "model": "WiredEndDevice-PT",
+      "x": 1255,
+      "y": 2772
+    },
+    {
+      "name": "BM-SLM-TV1",
+      "model": "WiredEndDevice-PT",
+      "x": 930,
+      "y": 2684
+    },
+    {
+      "name": "BM-BTL-R1",
+      "model": "2911",
+      "x": 3031,
+      "y": 2292,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1"
+      ]
+    },
+    {
+      "name": "BM-BTL-DIST1",
+      "model": "3560-24PS",
+      "x": 2871,
+      "y": 2372
+    },
+    {
+      "name": "BM-BTL-DIST2",
+      "model": "3560-24PS",
+      "x": 3191,
+      "y": 2372
+    },
+    {
+      "name": "BM-BTL-SW-FO",
+      "model": "2960-24TT",
+      "x": 2746,
+      "y": 2457
+    },
+    {
+      "name": "BM-BTL-SW-BO",
+      "model": "2960-24TT",
+      "x": 3321,
+      "y": 2457
+    },
+    {
+      "name": "BM-BTL-PC-TELLER1",
+      "model": "PC-PT",
+      "x": 2556,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PC-CS1",
+      "model": "PC-PT",
+      "x": 2681,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PH-CS1",
+      "model": "7960",
+      "x": 2806,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PRT-STRUK1",
+      "model": "Printer-PT",
+      "x": 2931,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PRT-CS1",
+      "model": "Printer-PT",
+      "x": 2556,
+      "y": 2640
+    },
+    {
+      "name": "BM-BTL-ANTREAN1",
+      "model": "PC-PT",
+      "x": 2681,
+      "y": 2640
+    },
+    {
+      "name": "BM-BTL-AP-GUEST",
+      "model": "AccessPoint-PT",
+      "x": 2931,
+      "y": 2640
+    },
+    {
+      "name": "BM-BTL-LAP-GUEST",
+      "model": "Laptop-PT",
+      "x": 2931,
+      "y": 2728,
+      "extra_ports": [
+        "Wireless0"
+      ]
+    },
+    {
+      "name": "BM-BTL-ATM1",
+      "model": "PC-PT",
+      "x": 2556,
+      "y": 2728
+    },
+    {
+      "name": "BM-BTL-CDM1",
+      "model": "PC-PT",
+      "x": 2681,
+      "y": 2728
+    },
+    {
+      "name": "BM-BTL-PC-KACAB",
+      "model": "PC-PT",
+      "x": 3131,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PC-KREDIT1",
+      "model": "PC-PT",
+      "x": 3256,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PC-OPS1",
+      "model": "PC-PT",
+      "x": 3381,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PRT-BO1",
+      "model": "Printer-PT",
+      "x": 3506,
+      "y": 2552
+    },
+    {
+      "name": "BM-BTL-PH-BO1",
+      "model": "7960",
+      "x": 3131,
+      "y": 2640
+    },
+    {
+      "name": "BM-BTL-CAM1",
+      "model": "PC-PT",
+      "x": 3256,
+      "y": 2640
+    },
+    {
+      "name": "BM-BTL-NVR1",
+      "model": "Server-PT",
+      "x": 3381,
+      "y": 2640,
+      "ip": "10.2.50.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-BTL-VAULT-CAM",
+      "model": "PC-PT",
+      "x": 3351,
+      "y": 2728
+    },
+    {
+      "name": "BM-BTL-VAULT-RFID",
+      "model": "WiredEndDevice-PT",
+      "x": 3491,
+      "y": 2728
+    },
+    {
+      "name": "BM-BTL-ALARM1",
+      "model": "WiredEndDevice-PT",
+      "x": 3506,
+      "y": 2640
+    },
+    {
+      "name": "BM-BTL-PANIC1",
+      "model": "WiredEndDevice-PT",
+      "x": 3131,
+      "y": 2728
+    },
+    {
+      "name": "BM-BTL-TV1",
+      "model": "WiredEndDevice-PT",
+      "x": 2806,
+      "y": 2640
+    },
+    {
+      "name": "BM-GK-R1",
+      "model": "2911",
+      "x": 3404,
+      "y": 1533,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1"
+      ]
+    },
+    {
+      "name": "BM-GK-DIST1",
+      "model": "3560-24PS",
+      "x": 3244,
+      "y": 1613
+    },
+    {
+      "name": "BM-GK-DIST2",
+      "model": "3560-24PS",
+      "x": 3564,
+      "y": 1613
+    },
+    {
+      "name": "BM-GK-SW-FO",
+      "model": "2960-24TT",
+      "x": 3119,
+      "y": 1698
+    },
+    {
+      "name": "BM-GK-SW-BO",
+      "model": "2960-24TT",
+      "x": 3694,
+      "y": 1698
+    },
+    {
+      "name": "BM-GK-PC-TELLER1",
+      "model": "PC-PT",
+      "x": 2929,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PC-CS1",
+      "model": "PC-PT",
+      "x": 3054,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PH-CS1",
+      "model": "7960",
+      "x": 3179,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PRT-STRUK1",
+      "model": "Printer-PT",
+      "x": 3304,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PRT-CS1",
+      "model": "Printer-PT",
+      "x": 2929,
+      "y": 1881
+    },
+    {
+      "name": "BM-GK-ANTREAN1",
+      "model": "PC-PT",
+      "x": 3054,
+      "y": 1881
+    },
+    {
+      "name": "BM-GK-AP-GUEST",
+      "model": "AccessPoint-PT",
+      "x": 3304,
+      "y": 1881
+    },
+    {
+      "name": "BM-GK-LAP-GUEST",
+      "model": "Laptop-PT",
+      "x": 3304,
+      "y": 1969,
+      "extra_ports": [
+        "Wireless0"
+      ]
+    },
+    {
+      "name": "BM-GK-ATM1",
+      "model": "PC-PT",
+      "x": 2929,
+      "y": 1969
+    },
+    {
+      "name": "BM-GK-CDM1",
+      "model": "PC-PT",
+      "x": 3054,
+      "y": 1969
+    },
+    {
+      "name": "BM-GK-PC-KACAB",
+      "model": "PC-PT",
+      "x": 3504,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PC-KREDIT1",
+      "model": "PC-PT",
+      "x": 3629,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PC-OPS1",
+      "model": "PC-PT",
+      "x": 3754,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PRT-BO1",
+      "model": "Printer-PT",
+      "x": 3879,
+      "y": 1793
+    },
+    {
+      "name": "BM-GK-PH-BO1",
+      "model": "7960",
+      "x": 3504,
+      "y": 1881
+    },
+    {
+      "name": "BM-GK-CAM1",
+      "model": "PC-PT",
+      "x": 3629,
+      "y": 1881
+    },
+    {
+      "name": "BM-GK-NVR1",
+      "model": "Server-PT",
+      "x": 3754,
+      "y": 1881,
+      "ip": "10.3.50.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-GK-VAULT-CAM",
+      "model": "PC-PT",
+      "x": 3724,
+      "y": 1969
+    },
+    {
+      "name": "BM-GK-VAULT-RFID",
+      "model": "WiredEndDevice-PT",
+      "x": 3864,
+      "y": 1969
+    },
+    {
+      "name": "BM-GK-ALARM1",
+      "model": "WiredEndDevice-PT",
+      "x": 3879,
+      "y": 1881
+    },
+    {
+      "name": "BM-GK-PANIC1",
+      "model": "WiredEndDevice-PT",
+      "x": 3504,
+      "y": 1969
+    },
+    {
+      "name": "BM-GK-TV1",
+      "model": "WiredEndDevice-PT",
+      "x": 3179,
+      "y": 1881
+    },
+    {
+      "name": "BM-KP-R1",
+      "model": "2911",
+      "x": 575,
+      "y": 1545,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1"
+      ]
+    },
+    {
+      "name": "BM-KP-DIST1",
+      "model": "3560-24PS",
+      "x": 415,
+      "y": 1625
+    },
+    {
+      "name": "BM-KP-DIST2",
+      "model": "3560-24PS",
+      "x": 735,
+      "y": 1625
+    },
+    {
+      "name": "BM-KP-SW-FO",
+      "model": "2960-24TT",
+      "x": 290,
+      "y": 1710
+    },
+    {
+      "name": "BM-KP-SW-BO",
+      "model": "2960-24TT",
+      "x": 865,
+      "y": 1710
+    },
+    {
+      "name": "BM-KP-PC-TELLER1",
+      "model": "PC-PT",
+      "x": 100,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PC-CS1",
+      "model": "PC-PT",
+      "x": 225,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PH-CS1",
+      "model": "7960",
+      "x": 350,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PRT-STRUK1",
+      "model": "Printer-PT",
+      "x": 475,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PRT-CS1",
+      "model": "Printer-PT",
+      "x": 100,
+      "y": 1893
+    },
+    {
+      "name": "BM-KP-ANTREAN1",
+      "model": "PC-PT",
+      "x": 225,
+      "y": 1893
+    },
+    {
+      "name": "BM-KP-AP-GUEST",
+      "model": "AccessPoint-PT",
+      "x": 475,
+      "y": 1893
+    },
+    {
+      "name": "BM-KP-LAP-GUEST",
+      "model": "Laptop-PT",
+      "x": 475,
+      "y": 1981,
+      "extra_ports": [
+        "Wireless0"
+      ]
+    },
+    {
+      "name": "BM-KP-ATM1",
+      "model": "PC-PT",
+      "x": 100,
+      "y": 1981
+    },
+    {
+      "name": "BM-KP-CDM1",
+      "model": "PC-PT",
+      "x": 225,
+      "y": 1981
+    },
+    {
+      "name": "BM-KP-PC-KACAB",
+      "model": "PC-PT",
+      "x": 675,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PC-KREDIT1",
+      "model": "PC-PT",
+      "x": 800,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PC-OPS1",
+      "model": "PC-PT",
+      "x": 925,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PRT-BO1",
+      "model": "Printer-PT",
+      "x": 1050,
+      "y": 1805
+    },
+    {
+      "name": "BM-KP-PH-BO1",
+      "model": "7960",
+      "x": 675,
+      "y": 1893
+    },
+    {
+      "name": "BM-KP-CAM1",
+      "model": "PC-PT",
+      "x": 800,
+      "y": 1893
+    },
+    {
+      "name": "BM-KP-NVR1",
+      "model": "Server-PT",
+      "x": 925,
+      "y": 1893,
+      "ip": "10.4.50.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-KP-VAULT-CAM",
+      "model": "PC-PT",
+      "x": 895,
+      "y": 1981
+    },
+    {
+      "name": "BM-KP-VAULT-RFID",
+      "model": "WiredEndDevice-PT",
+      "x": 1035,
+      "y": 1981
+    },
+    {
+      "name": "BM-KP-ALARM1",
+      "model": "WiredEndDevice-PT",
+      "x": 1050,
+      "y": 1893
+    },
+    {
+      "name": "BM-KP-PANIC1",
+      "model": "WiredEndDevice-PT",
+      "x": 675,
+      "y": 1981
+    },
+    {
+      "name": "BM-KP-TV1",
+      "model": "WiredEndDevice-PT",
+      "x": 350,
+      "y": 1893
+    },
+    {
+      "name": "BM-YK-R1",
+      "model": "2911",
+      "x": 1963,
+      "y": 1541,
+      "extra_ports": [
+        "Serial0/0/0",
+        "Serial0/0/1"
+      ]
+    },
+    {
+      "name": "BM-YK-DIST1",
+      "model": "3560-24PS",
+      "x": 1803,
+      "y": 1621
+    },
+    {
+      "name": "BM-YK-DIST2",
+      "model": "3560-24PS",
+      "x": 2123,
+      "y": 1621
+    },
+    {
+      "name": "BM-YK-SW-FO",
+      "model": "2960-24TT",
+      "x": 1678,
+      "y": 1706
+    },
+    {
+      "name": "BM-YK-SW-BO",
+      "model": "2960-24TT",
+      "x": 2253,
+      "y": 1706
+    },
+    {
+      "name": "BM-YK-PC-TELLER1",
+      "model": "PC-PT",
+      "x": 1488,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PC-CS1",
+      "model": "PC-PT",
+      "x": 1613,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PH-CS1",
+      "model": "7960",
+      "x": 1738,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PRT-STRUK1",
+      "model": "Printer-PT",
+      "x": 1863,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PRT-CS1",
+      "model": "Printer-PT",
+      "x": 1488,
+      "y": 1889
+    },
+    {
+      "name": "BM-YK-ANTREAN1",
+      "model": "PC-PT",
+      "x": 1613,
+      "y": 1889
+    },
+    {
+      "name": "BM-YK-AP-GUEST",
+      "model": "AccessPoint-PT",
+      "x": 1863,
+      "y": 1889
+    },
+    {
+      "name": "BM-YK-LAP-GUEST",
+      "model": "Laptop-PT",
+      "x": 1863,
+      "y": 1977,
+      "extra_ports": [
+        "Wireless0"
+      ]
+    },
+    {
+      "name": "BM-YK-ATM1",
+      "model": "PC-PT",
+      "x": 1488,
+      "y": 1977
+    },
+    {
+      "name": "BM-YK-CDM1",
+      "model": "PC-PT",
+      "x": 1613,
+      "y": 1977
+    },
+    {
+      "name": "BM-YK-PC-KACAB",
+      "model": "PC-PT",
+      "x": 2063,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PC-KREDIT1",
+      "model": "PC-PT",
+      "x": 2188,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PC-OPS1",
+      "model": "PC-PT",
+      "x": 2313,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PRT-BO1",
+      "model": "Printer-PT",
+      "x": 2438,
+      "y": 1801
+    },
+    {
+      "name": "BM-YK-PH-BO1",
+      "model": "7960",
+      "x": 2063,
+      "y": 1889
+    },
+    {
+      "name": "BM-YK-CAM1",
+      "model": "PC-PT",
+      "x": 2188,
+      "y": 1889
+    },
+    {
+      "name": "BM-YK-NVR1",
+      "model": "Server-PT",
+      "x": 2313,
+      "y": 1889,
+      "ip": "10.5.50.10",
+      "mask": "255.255.255.0"
+    },
+    {
+      "name": "BM-YK-VAULT-CAM",
+      "model": "PC-PT",
+      "x": 2283,
+      "y": 1977
+    },
+    {
+      "name": "BM-YK-VAULT-RFID",
+      "model": "WiredEndDevice-PT",
+      "x": 2423,
+      "y": 1977
+    },
+    {
+      "name": "BM-YK-ALARM1",
+      "model": "WiredEndDevice-PT",
+      "x": 2438,
+      "y": 1889
+    },
+    {
+      "name": "BM-YK-PANIC1",
+      "model": "WiredEndDevice-PT",
+      "x": 2063,
+      "y": 1977
+    },
+    {
+      "name": "BM-YK-TV1",
+      "model": "WiredEndDevice-PT",
+      "x": 1738,
+      "y": 1889
+    }
+  ],
+  "links": [
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "FastEthernet0/23",
+      "d2": "BM-PUSAT-CORE2",
+      "p2": "FastEthernet0/23",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "FastEthernet0/24",
+      "d2": "BM-PUSAT-CORE2",
+      "p2": "FastEthernet0/24",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-PUSAT-R1",
+      "p2": "GigabitEthernet0/2",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-CORE2",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-PUSAT-R2",
+      "p2": "GigabitEthernet0/2",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-PUSAT-SW-SRV",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE2",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-PUSAT-SW-SRV",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-SW-OPS",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE2",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-SW-OPS",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-SW-CORP",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE2",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-SW-CORP",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE1",
+      "p1": "FastEthernet0/3",
+      "d2": "BM-PUSAT-SW-ITSEC",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-CORE2",
+      "p1": "FastEthernet0/3",
+      "d2": "BM-PUSAT-SW-ITSEC",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-SRV-DHCPDNS",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-SRV-CORE",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/3",
+      "d2": "BM-PUSAT-SRV-DB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-PUSAT-SRV-ATMSW",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/5",
+      "d2": "BM-PUSAT-SRV-MAIL",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-PUSAT-SRV-FILE",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/7",
+      "d2": "BM-PUSAT-SRV-SYSLOG",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-PUSAT-SRV-BACKUP",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/9",
+      "d2": "BM-PUSAT-CME1",
+      "p2": "FastEthernet0/0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/10",
+      "d2": "BM-PUSAT-WLC1",
+      "p2": "GigabitEthernet1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-SRV",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-PUSAT-ASA1",
+      "p2": "GigabitEthernet1/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-ASA1",
+      "p1": "GigabitEthernet1/2",
+      "d2": "BM-PUSAT-SW-DMZ",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-DMZ",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-SRV-WEB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-ASA1",
+      "p1": "GigabitEthernet1/3",
+      "d2": "BM-PUSAT-SW-EDGE",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-EDGE",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-R1",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-EDGE",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-R2",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-EXT-ISP-RTR",
+      "p2": "GigabitEthernet0/0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-EXT-ISP-RTR",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-EXT-ISP-RTR",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-EXT-NASABAH",
+      "p2": "FastEthernet0",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "Serial0/2/1",
+      "d2": "BM-EXT-INTERBANK",
+      "p2": "Serial0/0/0",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "Serial0/2/1",
+      "d2": "BM-EXT-INTERBANK",
+      "p2": "Serial0/0/1",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-EXT-INTERBANK",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-EXT-SW-IB",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-EXT-SW-IB",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-EXT-SRV-BIFAST",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-EXT-SW-IB",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-EXT-BIFAST",
+      "p2": "Ethernet6",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-EXT-SW-IB",
+      "p1": "FastEthernet0/3",
+      "d2": "BM-EXT-CARDNET",
+      "p2": "Ethernet6",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-EXT-SW-IB",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-EXT-ATMBERSAMA",
+      "p2": "Ethernet6",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-PC-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-PC-TELLER2",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/5",
+      "d2": "BM-PUSAT-PC-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-PUSAT-PC-CS2",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/9",
+      "d2": "BM-PUSAT-PH-CS1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-PUSAT-PRT-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-OPS",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-PUSAT-PRT-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-PC-DIREKSI",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-PH-DIREKSI",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/3",
+      "d2": "BM-PUSAT-PC-KREDIT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-PUSAT-PC-KEU1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/9",
+      "d2": "BM-PUSAT-PC-HRD1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-PUSAT-PRT-DIREKSI",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-PUSAT-PH-RAPAT",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-CORP",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-PUSAT-AP1",
+      "p2": "Port 0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-PUSAT-PC-IT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-PUSAT-PC-IT2",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-PUSAT-CAM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/5",
+      "d2": "BM-PUSAT-CAM2",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-PUSAT-NVR1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-PUSAT-RFID1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/14",
+      "d2": "BM-PUSAT-ALARM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-PUSAT-SW-ITSEC",
+      "p1": "FastEthernet0/15",
+      "d2": "BM-PUSAT-PANIC1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-DIST1",
+      "p1": "FastEthernet0/23",
+      "d2": "BM-SLM-DIST2",
+      "p2": "FastEthernet0/23",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-SLM-DIST1",
+      "p1": "FastEthernet0/24",
+      "d2": "BM-SLM-DIST2",
+      "p2": "FastEthernet0/24",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-SLM-DIST1",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-SLM-SW-FO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-SLM-DIST2",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-SLM-SW-FO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-SLM-DIST1",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-SLM-SW-BO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-SLM-DIST2",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-SLM-SW-BO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "Serial0/0/0",
+      "d2": "BM-SLM-R1",
+      "p2": "Serial0/0/0",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "Serial0/0/0",
+      "d2": "BM-SLM-R1",
+      "p2": "Serial0/0/1",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-SLM-R1",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-SLM-DIST1",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-R1",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-SLM-DIST2",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-SLM-PC-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-SLM-PC-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-SLM-PH-CS1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-SLM-PRT-STRUK1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/10",
+      "d2": "BM-SLM-PRT-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-SLM-ANTREAN1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-SLM-AP-GUEST",
+      "p2": "Port 0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/14",
+      "d2": "BM-SLM-ATM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-SLM-CDM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-SLM-PC-KACAB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-SLM-PC-KREDIT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-SLM-PC-OPS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-SLM-PRT-BO1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-SLM-PH-BO1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-SLM-CAM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-SLM-NVR1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/17",
+      "d2": "BM-SLM-VAULT-CAM",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/18",
+      "d2": "BM-SLM-VAULT-RFID",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/19",
+      "d2": "BM-SLM-ALARM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-BO",
+      "p1": "FastEthernet0/20",
+      "d2": "BM-SLM-PANIC1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-SLM-SW-FO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-SLM-TV1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-DIST1",
+      "p1": "FastEthernet0/23",
+      "d2": "BM-BTL-DIST2",
+      "p2": "FastEthernet0/23",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-BTL-DIST1",
+      "p1": "FastEthernet0/24",
+      "d2": "BM-BTL-DIST2",
+      "p2": "FastEthernet0/24",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-BTL-DIST1",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-BTL-SW-FO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-BTL-DIST2",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-BTL-SW-FO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-BTL-DIST1",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-BTL-SW-BO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-BTL-DIST2",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-BTL-SW-BO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "Serial0/0/1",
+      "d2": "BM-BTL-R1",
+      "p2": "Serial0/0/0",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "Serial0/0/1",
+      "d2": "BM-BTL-R1",
+      "p2": "Serial0/0/1",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-BTL-R1",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-BTL-DIST1",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-R1",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-BTL-DIST2",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-BTL-PC-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-BTL-PC-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-BTL-PH-CS1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-BTL-PRT-STRUK1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/10",
+      "d2": "BM-BTL-PRT-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-BTL-ANTREAN1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-BTL-TV1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-BTL-AP-GUEST",
+      "p2": "Port 0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/14",
+      "d2": "BM-BTL-ATM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-FO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-BTL-CDM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-BTL-PC-KACAB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-BTL-PC-KREDIT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-BTL-PC-OPS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-BTL-PRT-BO1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-BTL-PH-BO1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-BTL-CAM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-BTL-NVR1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/17",
+      "d2": "BM-BTL-VAULT-CAM",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/18",
+      "d2": "BM-BTL-VAULT-RFID",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/19",
+      "d2": "BM-BTL-ALARM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-BTL-SW-BO",
+      "p1": "FastEthernet0/20",
+      "d2": "BM-BTL-PANIC1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-DIST1",
+      "p1": "FastEthernet0/23",
+      "d2": "BM-GK-DIST2",
+      "p2": "FastEthernet0/23",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-GK-DIST1",
+      "p1": "FastEthernet0/24",
+      "d2": "BM-GK-DIST2",
+      "p2": "FastEthernet0/24",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-GK-DIST1",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-GK-SW-FO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-GK-DIST2",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-GK-SW-FO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-GK-DIST1",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-GK-SW-BO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-GK-DIST2",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-GK-SW-BO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "Serial0/1/0",
+      "d2": "BM-GK-R1",
+      "p2": "Serial0/0/0",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "Serial0/1/0",
+      "d2": "BM-GK-R1",
+      "p2": "Serial0/0/1",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-GK-R1",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-GK-DIST1",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-R1",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-GK-DIST2",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-GK-PC-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-GK-PC-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-GK-PH-CS1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-GK-PRT-STRUK1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/10",
+      "d2": "BM-GK-PRT-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-GK-ANTREAN1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-GK-TV1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-GK-AP-GUEST",
+      "p2": "Port 0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/14",
+      "d2": "BM-GK-ATM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-FO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-GK-CDM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-GK-PC-KACAB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-GK-PC-KREDIT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-GK-PC-OPS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-GK-PRT-BO1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-GK-PH-BO1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-GK-CAM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-GK-NVR1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/17",
+      "d2": "BM-GK-VAULT-CAM",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/18",
+      "d2": "BM-GK-VAULT-RFID",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/19",
+      "d2": "BM-GK-ALARM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-GK-SW-BO",
+      "p1": "FastEthernet0/20",
+      "d2": "BM-GK-PANIC1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-DIST1",
+      "p1": "FastEthernet0/23",
+      "d2": "BM-KP-DIST2",
+      "p2": "FastEthernet0/23",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-KP-DIST1",
+      "p1": "FastEthernet0/24",
+      "d2": "BM-KP-DIST2",
+      "p2": "FastEthernet0/24",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-KP-DIST1",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-KP-SW-FO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-KP-DIST2",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-KP-SW-FO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-KP-DIST1",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-KP-SW-BO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-KP-DIST2",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-KP-SW-BO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "Serial0/1/1",
+      "d2": "BM-KP-R1",
+      "p2": "Serial0/0/0",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "Serial0/1/1",
+      "d2": "BM-KP-R1",
+      "p2": "Serial0/0/1",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-KP-R1",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-KP-DIST1",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-R1",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-KP-DIST2",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-KP-PC-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-KP-PC-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-KP-PH-CS1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-KP-PRT-STRUK1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/10",
+      "d2": "BM-KP-PRT-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-KP-ANTREAN1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-KP-TV1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-KP-AP-GUEST",
+      "p2": "Port 0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/14",
+      "d2": "BM-KP-ATM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-FO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-KP-CDM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-KP-PC-KACAB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-KP-PC-KREDIT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-KP-PC-OPS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-KP-PRT-BO1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-KP-PH-BO1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-KP-CAM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-KP-NVR1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/17",
+      "d2": "BM-KP-VAULT-CAM",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/18",
+      "d2": "BM-KP-VAULT-RFID",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/19",
+      "d2": "BM-KP-ALARM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-KP-SW-BO",
+      "p1": "FastEthernet0/20",
+      "d2": "BM-KP-PANIC1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-DIST1",
+      "p1": "FastEthernet0/23",
+      "d2": "BM-YK-DIST2",
+      "p2": "FastEthernet0/23",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-YK-DIST1",
+      "p1": "FastEthernet0/24",
+      "d2": "BM-YK-DIST2",
+      "p2": "FastEthernet0/24",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-YK-DIST1",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-YK-SW-FO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-YK-DIST2",
+      "p1": "GigabitEthernet0/2",
+      "d2": "BM-YK-SW-FO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-YK-DIST1",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-YK-SW-BO",
+      "p2": "GigabitEthernet0/1",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-YK-DIST2",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-YK-SW-BO",
+      "p2": "GigabitEthernet0/2",
+      "type": "cross"
+    },
+    {
+      "d1": "BM-PUSAT-R1",
+      "p1": "Serial0/2/0",
+      "d2": "BM-YK-R1",
+      "p2": "Serial0/0/0",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-PUSAT-R2",
+      "p1": "Serial0/2/0",
+      "d2": "BM-YK-R1",
+      "p2": "Serial0/0/1",
+      "type": "serial"
+    },
+    {
+      "d1": "BM-YK-R1",
+      "p1": "GigabitEthernet0/0",
+      "d2": "BM-YK-DIST1",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-R1",
+      "p1": "GigabitEthernet0/1",
+      "d2": "BM-YK-DIST2",
+      "p2": "GigabitEthernet0/1",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-YK-PC-TELLER1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-YK-PC-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-YK-PH-CS1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-YK-PRT-STRUK1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/10",
+      "d2": "BM-YK-PRT-CS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/11",
+      "d2": "BM-YK-ANTREAN1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-YK-TV1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/13",
+      "d2": "BM-YK-AP-GUEST",
+      "p2": "Port 0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/14",
+      "d2": "BM-YK-ATM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-FO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-YK-CDM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/1",
+      "d2": "BM-YK-PC-KACAB",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/2",
+      "d2": "BM-YK-PC-KREDIT1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/4",
+      "d2": "BM-YK-PC-OPS1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/6",
+      "d2": "BM-YK-PRT-BO1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/8",
+      "d2": "BM-YK-PH-BO1",
+      "p2": "Switch",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/12",
+      "d2": "BM-YK-CAM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/16",
+      "d2": "BM-YK-NVR1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/17",
+      "d2": "BM-YK-VAULT-CAM",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/18",
+      "d2": "BM-YK-VAULT-RFID",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/19",
+      "d2": "BM-YK-ALARM1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    },
+    {
+      "d1": "BM-YK-SW-BO",
+      "p1": "FastEthernet0/20",
+      "d2": "BM-YK-PANIC1",
+      "p2": "FastEthernet0",
+      "type": "straight"
+    }
+  ]
+}

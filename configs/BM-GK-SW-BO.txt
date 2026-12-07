@@ -1,0 +1,228 @@
+! ============================================================
+! BANK MANDORO - TEMPLATE CABANG (Gunungkidul)
+! Device: BM-GK-SW-BO (Cisco 2960-24TT)
+! Role: Access Switch Back Office & Vault (Kacab, Kredit, Ops, Printer, VoIP, CCTV/NVR, Vault, Alarm)
+! ============================================================
+hostname BM-GK-SW-BO
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO (Gunungkidul). #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+spanning-tree mode rapid-pvst
+!
+ip dhcp snooping
+no ip dhcp snooping information option
+ip dhcp snooping vlan 10,30,40,50,60,70
+ip arp inspection vlan 10,30,40,50,60,70
+!
+vlan 10
+ name TELLER
+vlan 30
+ name KREDIT_MKT
+vlan 40
+ name KEPALA_CABANG
+vlan 50
+ name CCTV
+vlan 60
+ name VOIP
+vlan 70
+ name PRINTER
+vlan 90
+ name MANAGEMENT
+vlan 99
+ name NATIVE
+exit
+!
+interface Vlan90
+ ip address 10.3.90.12 255.255.255.0
+ no shutdown
+!
+exit
+!
+ip default-gateway 10.3.90.1
+!
+! --- Dual Uplink Trunk ke DIST1 & DIST2 ---
+interface GigabitEthernet0/1
+ description TRUNK-KE-GK-DIST1-Fa0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description TRUNK-KE-GK-DIST2-Fa0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+!
+! --- Kepala Cabang ---
+interface FastEthernet0/1
+ description PC-KEPALA-CABANG
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- Kredit / Marketing ---
+interface FastEthernet0/2
+ description PC-KREDIT-1
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/3
+ description SPARE-PC-KREDIT-2
+ switchport mode access
+ switchport access vlan 30
+ shutdown
+!
+! --- Operasional ---
+interface FastEthernet0/4
+ description PC-OPERASIONAL-1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/5
+ description SPARE-PC-OPERASIONAL-2
+ switchport mode access
+ switchport access vlan 10
+ shutdown
+!
+! --- Printer Back Office ---
+interface FastEthernet0/6
+ description PRINTER-BO-1
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/7
+ description SPARE-PRINTER-BO-2
+ switchport mode access
+ switchport access vlan 70
+ shutdown
+!
+! --- IP Phone Back Office (Voice VLAN 60) ---
+interface FastEthernet0/8
+ description IP-PHONE-BO-1
+ switchport mode access
+ switchport access vlan 30
+ switchport voice vlan 60
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface range FastEthernet0/9 - 11
+ description SPARE-IP-PHONE-BO
+ switchport mode access
+ switchport access vlan 30
+ switchport voice vlan 60
+ shutdown
+!
+! --- CCTV, NVR, Vault (Wired Only), Alarm & Panic Button ---
+interface FastEthernet0/12
+ description IP-CAMERA-1
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface range FastEthernet0/13 - 15
+ description SPARE-IP-CAMERA
+ switchport mode access
+ switchport access vlan 50
+ shutdown
+!
+interface FastEthernet0/16
+ description NVR-CABANG
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip arp inspection trust
+ no shutdown
+!
+interface range FastEthernet0/17 - 20
+ description VAULT-CCTV-RFID-ALARM-PANIC
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- Shutdown Port Tidak Terpakai ---
+interface range FastEthernet0/21 - 24
+ description UNUSED
+ shutdown
+!
+exit
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

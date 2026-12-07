@@ -1,0 +1,107 @@
+! ============================================================
+! BANK MANDORO - KANTOR PUSAT
+! Device: BM-PUSAT-CME1 (Cisco 2811)
+! Role: CallManager Express (VoIP Server Pusat & 5 Cabang)
+! ============================================================
+hostname BM-PUSAT-CME1
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO. #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+interface Loopback0
+ ip address 10.0.254.20 255.255.255.255
+!
+interface FastEthernet0/0
+ description KE-SW-SRV-Fa0/9-VLAN60-VOIP
+ ip address 10.0.60.10 255.255.255.0
+ no shutdown
+!
+interface FastEthernet0/1
+ description UNUSED
+ shutdown
+!
+ip route 0.0.0.0 0.0.0.0 10.0.60.1
+!
+! --- Cisco CallManager Express (CME) ---
+telephony-service
+ max-ephones 24
+ max-dn 24
+ ip source-address 10.0.60.10 port 2000
+ auto assign 1 to 24
+!
+ephone-dn 1
+ number 1001
+!
+ephone-dn 2
+ number 1002
+!
+ephone-dn 3
+ number 1003
+!
+ephone-dn 4
+ number 1004
+!
+ephone-dn 5
+ number 1101
+!
+ephone-dn 6
+ number 1102
+!
+ephone-dn 7
+ number 1201
+!
+ephone-dn 8
+ number 1202
+!
+ephone-dn 9
+ number 1301
+!
+ephone-dn 10
+ number 1302
+!
+ephone-dn 11
+ number 1401
+!
+ephone-dn 12
+ number 1402
+!
+ephone-dn 13
+ number 1501
+!
+ephone-dn 14
+ number 1502
+!
+ephone-dn 15
+ number 1005
+!
+ephone-dn 16
+ number 1006
+!
+! --- Hardening SSH & Syslog ---
+logging host 10.0.100.33
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.1.90.0 0.0.0.255
+access-list 99 permit 10.2.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 permit 10.4.90.0 0.0.0.255
+access-list 99 permit 10.5.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

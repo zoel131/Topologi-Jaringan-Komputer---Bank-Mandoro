@@ -1,0 +1,136 @@
+! ============================================================
+! BANK MANDORO - TEMPLATE CABANG ({{BRANCH_NAME}})
+! Device: BM-{{BRANCH_CODE}}-R1 (Cisco 2911 + 1x HWIC-2T slot 0/0)
+! Role: Router WAN Cabang (Utama -> PUSAT-R1, Backup -> PUSAT-R2, DHCP Lokal)
+! ============================================================
+hostname BM-{{BRANCH_CODE}}-R1
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO ({{BRANCH_NAME}}). #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+interface Loopback0
+ ip address 10.{{NET_OCTET}}.254.1 255.255.255.255
+!
+! --- Transit L3 ke DIST1 & DIST2 ---
+interface GigabitEthernet0/0
+ description P2P-KE-{{BRANCH_CODE}}-DIST1-Gi0/1
+ ip address 10.{{NET_OCTET}}.250.1 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description P2P-KE-{{BRANCH_CODE}}-DIST2-Gi0/1
+ ip address 10.{{NET_OCTET}}.250.5 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description UNUSED
+ shutdown
+!
+! --- Link WAN Utama & Backup ke Kantor Pusat ---
+interface Serial0/0/0
+ description WAN-UTAMA-KE-PUSAT-R1
+ ip address {{WAN_PRIMARY_IP}} 255.255.255.252
+ ip ospf cost 10
+ no shutdown
+!
+interface Serial0/0/1
+ description WAN-BACKUP-KE-PUSAT-R2
+ ip address {{WAN_BACKUP_IP}} 255.255.255.252
+ ip ospf cost 100
+ no shutdown
+!
+! --- IOS DHCP Server Lokal Cabang (Excluded .1 - .49) ---
+ip dhcp excluded-address 10.{{NET_OCTET}}.10.1 10.{{NET_OCTET}}.10.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.20.1 10.{{NET_OCTET}}.20.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.30.1 10.{{NET_OCTET}}.30.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.40.1 10.{{NET_OCTET}}.40.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.50.1 10.{{NET_OCTET}}.50.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.60.1 10.{{NET_OCTET}}.60.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.70.1 10.{{NET_OCTET}}.70.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.80.1 10.{{NET_OCTET}}.80.49
+ip dhcp excluded-address 10.{{NET_OCTET}}.85.1 10.{{NET_OCTET}}.85.49
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN10-TELLER
+ network 10.{{NET_OCTET}}.10.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.10.1
+ dns-server 10.0.100.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN20-CS
+ network 10.{{NET_OCTET}}.20.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.20.1
+ dns-server 10.0.100.10
+ option 150 ip 10.0.60.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN30-KREDIT
+ network 10.{{NET_OCTET}}.30.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.30.1
+ dns-server 10.0.100.10
+ option 150 ip 10.0.60.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN40-KACAB
+ network 10.{{NET_OCTET}}.40.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.40.1
+ dns-server 10.0.100.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN50-CCTV
+ network 10.{{NET_OCTET}}.50.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.50.1
+ dns-server 10.0.100.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN60-VOIP
+ network 10.{{NET_OCTET}}.60.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.60.1
+ dns-server 10.0.100.10
+ option 150 ip 10.0.60.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN70-PRINTER
+ network 10.{{NET_OCTET}}.70.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.70.1
+ dns-server 10.0.100.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN80-GUEST
+ network 10.{{NET_OCTET}}.80.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.80.1
+ dns-server 10.0.100.10
+!
+ip dhcp pool {{BRANCH_CODE}}-VLAN85-ATM
+ network 10.{{NET_OCTET}}.85.0 255.255.255.0
+ default-router 10.{{NET_OCTET}}.85.1
+ dns-server 10.0.100.10
+!
+exit
+!
+! --- Routing OSPF Area 0 ---
+router ospf 1
+ router-id 10.{{NET_OCTET}}.254.1
+ network 10.{{NET_OCTET}}.254.1 0.0.0.0 area 0
+ network 10.{{NET_OCTET}}.250.0 0.0.0.3 area 0
+ network 10.{{NET_OCTET}}.250.4 0.0.0.3 area 0
+ network {{WAN_PRIMARY_NET}} 0.0.0.3 area 0
+ network {{WAN_BACKUP_NET}} 0.0.0.3 area 0
+exit
+!
+! --- Hardening SSH & Syslog ---
+logging host 10.0.100.33
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.{{NET_OCTET}}.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

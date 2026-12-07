@@ -1,0 +1,20 @@
+PANDUAN EKSPOR FILE .PKT MURNI DARI CISCO PACKET TRACER (3 KLIK AMAN)
+======================================================================
+
+File `BANK-MANDORO-FINAL.pkt.pka` yang tersimpan di folder ini berisi seluruh
+189 device, 216 kabel, dan 39 konfigurasi IOS/ASA yang sudah berjalan live.
+Karena sesi Packet Tracer saat ini dibuka melalui jendela Activity Wizard,
+penyimpanan standar menambah akhiran `.pkt.pka`.
+
+Untuk menghasilkan file `.pkt` standar siap kumpul ke dosen TANPA menghapus
+topologi:
+
+1. Di jendela **Activity Wizard** di Cisco Packet Tracer, klik tab **Answer Network**
+   (menu di sebelah kiri).
+2. Klik tombol **Export Answer Network to File...**.
+3. Pilih folder `LUARAN-DOSEN`, ketik nama file `BANK-MANDORO-FINAL.pkt`,
+   lalu klik **Save**.
+
+(Alternatif: setelah mengekspor `.pkt` di atas, Anda juga bisa membuka file
+`BANK-MANDORO-FINAL.pkt` tersebut langsung di Packet Tracer biasa untuk demo
+tanpa jendela Activity Wizard.)

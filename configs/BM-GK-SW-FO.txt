@@ -1,0 +1,240 @@
+! ============================================================
+! BANK MANDORO - TEMPLATE CABANG (Gunungkidul)
+! Device: BM-GK-SW-FO (Cisco 2960-24TT)
+! Role: Access Switch Front Office (Teller, CS, VoIP, Printer, Antrean, TV, WiFi Guest, ATM/CDM)
+! ============================================================
+hostname BM-GK-SW-FO
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO (Gunungkidul). #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+spanning-tree mode rapid-pvst
+!
+ip dhcp snooping
+no ip dhcp snooping information option
+ip dhcp snooping vlan 10,20,60,70,80,85
+ip arp inspection vlan 10,20,60,70,80,85
+!
+vlan 10
+ name TELLER
+vlan 20
+ name CS
+vlan 60
+ name VOIP
+vlan 70
+ name PRINTER
+vlan 80
+ name WIFI_GUEST
+vlan 85
+ name ATM_CDM
+vlan 90
+ name MANAGEMENT
+vlan 99
+ name NATIVE
+exit
+!
+interface Vlan90
+ ip address 10.3.90.11 255.255.255.0
+ no shutdown
+!
+exit
+!
+ip default-gateway 10.3.90.1
+!
+! --- Dual Uplink Trunk ke DIST1 & DIST2 ---
+interface GigabitEthernet0/1
+ description TRUNK-KE-GK-DIST1-Gi0/2
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description TRUNK-KE-GK-DIST2-Gi0/2
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+!
+! --- Teller ---
+interface FastEthernet0/1
+ description PC-TELLER-1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface range FastEthernet0/2 - 3
+ description SPARE-PC-TELLER
+ switchport mode access
+ switchport access vlan 10
+ shutdown
+!
+! --- Customer Service ---
+interface FastEthernet0/4
+ description PC-CS-1
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/5
+ description SPARE-PC-CS
+ switchport mode access
+ switchport access vlan 20
+ shutdown
+!
+interface FastEthernet0/6
+ description IP-PHONE-CS-1
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 60
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/7
+ description SPARE-IP-PHONE-CS
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 60
+ shutdown
+!
+! --- Printer Struk & Printer CS ---
+interface FastEthernet0/8
+ description PRINTER-STRUK-1
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/9
+ description SPARE-PRINTER-STRUK-2
+ switchport mode access
+ switchport access vlan 70
+ shutdown
+!
+interface FastEthernet0/10
+ description PRINTER-CS-1
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- Mesin Antrean & TV ---
+interface range FastEthernet0/11 - 12
+ description ANTREAN-DAN-TV
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- WiFi AP Nasabah (Tanpa Akses ke Vault) ---
+interface FastEthernet0/13
+ description AP-WIFI-GUEST
+ switchport mode access
+ switchport access vlan 80
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 5
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip arp inspection trust
+ no shutdown
+!
+! --- ATM & CDM ---
+interface FastEthernet0/14
+ description ATM-1
+ switchport mode access
+ switchport access vlan 85
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/15
+ description SPARE-ATM-2
+ switchport mode access
+ switchport access vlan 85
+ shutdown
+!
+interface FastEthernet0/16
+ description CDM-1
+ switchport mode access
+ switchport access vlan 85
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- Shutdown Port Tidak Terpakai ---
+interface range FastEthernet0/17 - 24
+ description UNUSED
+ shutdown
+!
+exit
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

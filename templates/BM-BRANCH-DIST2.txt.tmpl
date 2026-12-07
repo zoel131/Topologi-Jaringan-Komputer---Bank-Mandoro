@@ -1,0 +1,285 @@
+! ============================================================
+! BANK MANDORO - TEMPLATE CABANG ({{BRANCH_NAME}})
+! Device: BM-{{BRANCH_CODE}}-DIST2 (Cisco 3560-24PS)
+! Role: L3 Distribusi 2 (STP Root Secondary, HSRP Standby, OSPF)
+! ============================================================
+hostname BM-{{BRANCH_CODE}}-DIST2
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO ({{BRANCH_NAME}}). #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+ip routing
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name TELLER
+vlan 20
+ name CS
+vlan 30
+ name KREDIT_MKT
+vlan 40
+ name KEPALA_CABANG
+vlan 50
+ name CCTV
+vlan 60
+ name VOIP
+vlan 70
+ name PRINTER
+vlan 80
+ name WIFI_GUEST
+vlan 85
+ name ATM_CDM
+vlan 90
+ name MANAGEMENT
+vlan 99
+ name NATIVE
+exit
+!
+spanning-tree vlan 10,20,30,40,50,60,70,80,85,90,99 priority 8192
+!
+! --- EtherChannel LACP ke DIST1 ---
+interface range FastEthernet0/23 - 24
+ description LACP-KE-{{BRANCH_CODE}}-DIST1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ channel-group 1 mode active
+ no shutdown
+!
+interface Port-channel1
+ description PO1-DIST2-DIST1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+!
+! --- Uplink L3 ke BM-{{BRANCH_CODE}}-R1 ---
+interface GigabitEthernet0/1
+ description P2P-KE-{{BRANCH_CODE}}-R1-Gi0/1
+ no switchport
+ ip address 10.{{NET_OCTET}}.250.6 255.255.255.252
+ no shutdown
+!
+! --- Trunk ke Access Switch FO & BO ---
+interface GigabitEthernet0/2
+ description TRUNK-KE-{{BRANCH_CODE}}-SW-FO-Gi0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ no shutdown
+!
+interface FastEthernet0/1
+ description TRUNK-KE-{{BRANCH_CODE}}-SW-BO-Gi0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ no shutdown
+!
+! --- Shutdown Port Tidak Terpakai ---
+interface range FastEthernet0/2 - 22
+ description UNUSED
+ shutdown
+!
+! --- Loopback OSPF Router-ID ---
+interface Loopback0
+ ip address 10.{{NET_OCTET}}.254.3 255.255.255.255
+!
+! --- ACL Keamanan Antar-VLAN Cabang ---
+ip access-list extended ACL-VLAN80-GUEST
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit udp 10.{{NET_OCTET}}.80.0 0.0.0.255 host 10.0.100.10 eq domain
+ permit tcp 10.{{NET_OCTET}}.80.0 0.0.0.255 host 10.0.150.10 eq www
+ permit tcp 10.{{NET_OCTET}}.80.0 0.0.0.255 host 10.0.150.10 eq 443
+ permit icmp 10.{{NET_OCTET}}.80.0 0.0.0.255 host 10.{{NET_OCTET}}.80.1
+ deny ip 10.{{NET_OCTET}}.80.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit ip 10.{{NET_OCTET}}.80.0 0.0.0.255 any
+!
+ip access-list extended ACL-VLAN50-CCTV
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit ip 10.{{NET_OCTET}}.50.0 0.0.0.255 10.{{NET_OCTET}}.50.0 0.0.0.255
+ permit ip 10.{{NET_OCTET}}.50.0 0.0.0.255 10.0.120.0 0.0.0.255
+ deny ip 10.{{NET_OCTET}}.50.0 0.0.0.255 10.0.100.0 0.0.0.255
+ deny ip any any
+!
+ip access-list extended ACL-VLAN70-PRINTER
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ deny ip 10.{{NET_OCTET}}.70.0 0.0.0.255 10.0.100.0 0.0.0.255
+ permit ip 10.{{NET_OCTET}}.70.0 0.0.0.255 10.{{NET_OCTET}}.0.0 0.0.255.255
+ permit ip 10.{{NET_OCTET}}.70.0 0.0.0.255 10.0.120.0 0.0.0.255
+ deny ip any any
+!
+ip access-list extended ACL-VLAN20-CS
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit udp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.0.100.10 eq domain
+ permit icmp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.0.100.10
+ permit tcp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.0.100.20 eq www
+ permit tcp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.0.100.20 eq 443
+ permit tcp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.0.100.20 eq 8443
+ permit icmp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.0.100.20
+ permit ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.{{NET_OCTET}}.70.0 0.0.0.255
+ permit ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.{{NET_OCTET}}.20.0 0.0.0.255
+ deny ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.{{NET_OCTET}}.40.0 0.0.0.255
+ deny ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.0.110.0 0.0.0.255
+ deny ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.0.130.0 0.0.0.255
+ deny ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.0.120.0 0.0.0.255
+ deny ip 10.{{NET_OCTET}}.20.0 0.0.0.255 10.0.100.0 0.0.0.255
+ permit icmp 10.{{NET_OCTET}}.20.0 0.0.0.255 host 10.{{NET_OCTET}}.20.1
+ deny ip any any
+!
+ip access-list extended ACL-VLAN85-ATM
+ permit udp any host 224.0.0.102 eq 1985
+ permit udp any any eq bootps
+ permit ip 10.{{NET_OCTET}}.85.0 0.0.0.255 host 10.0.100.30
+ permit icmp 10.{{NET_OCTET}}.85.0 0.0.0.255 host 10.{{NET_OCTET}}.85.1
+ deny ip any any
+!
+exit
+!
+! --- SVI & HSRP v2 (Standby .3, VIP .1, Priority 100, Preempt) ---
+interface Vlan10
+ description GW-TELLER
+ ip address 10.{{NET_OCTET}}.10.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ standby version 2
+ standby 10 ip 10.{{NET_OCTET}}.10.1
+ standby 10 priority 100
+ standby 10 preempt
+ no shutdown
+!
+interface Vlan20
+ description GW-CS
+ ip address 10.{{NET_OCTET}}.20.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ ip access-group ACL-VLAN20-CS in
+ standby version 2
+ standby 20 ip 10.{{NET_OCTET}}.20.1
+ standby 20 priority 100
+ standby 20 preempt
+ no shutdown
+!
+interface Vlan30
+ description GW-KREDIT-MKT
+ ip address 10.{{NET_OCTET}}.30.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ standby version 2
+ standby 30 ip 10.{{NET_OCTET}}.30.1
+ standby 30 priority 100
+ standby 30 preempt
+ no shutdown
+!
+interface Vlan40
+ description GW-KEPALA-CABANG
+ ip address 10.{{NET_OCTET}}.40.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ standby version 2
+ standby 40 ip 10.{{NET_OCTET}}.40.1
+ standby 40 priority 100
+ standby 40 preempt
+ no shutdown
+!
+interface Vlan50
+ description GW-CCTV-VAULT
+ ip address 10.{{NET_OCTET}}.50.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ ip access-group ACL-VLAN50-CCTV in
+ standby version 2
+ standby 50 ip 10.{{NET_OCTET}}.50.1
+ standby 50 priority 100
+ standby 50 preempt
+ no shutdown
+!
+interface Vlan60
+ description GW-VOIP
+ ip address 10.{{NET_OCTET}}.60.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ standby version 2
+ standby 60 ip 10.{{NET_OCTET}}.60.1
+ standby 60 priority 100
+ standby 60 preempt
+ no shutdown
+!
+interface Vlan70
+ description GW-PRINTER
+ ip address 10.{{NET_OCTET}}.70.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ ip access-group ACL-VLAN70-PRINTER in
+ standby version 2
+ standby 70 ip 10.{{NET_OCTET}}.70.1
+ standby 70 priority 100
+ standby 70 preempt
+ no shutdown
+!
+interface Vlan80
+ description GW-WIFI-GUEST
+ ip address 10.{{NET_OCTET}}.80.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ ip access-group ACL-VLAN80-GUEST in
+ standby version 2
+ standby 80 ip 10.{{NET_OCTET}}.80.1
+ standby 80 priority 100
+ standby 80 preempt
+ no shutdown
+!
+interface Vlan85
+ description GW-ATM-CDM
+ ip address 10.{{NET_OCTET}}.85.3 255.255.255.0
+ ip helper-address 10.{{NET_OCTET}}.254.1
+ ip access-group ACL-VLAN85-ATM in
+ standby version 2
+ standby 85 ip 10.{{NET_OCTET}}.85.1
+ standby 85 priority 100
+ standby 85 preempt
+ no shutdown
+!
+interface Vlan90
+ description GW-MANAGEMENT
+ ip address 10.{{NET_OCTET}}.90.3 255.255.255.0
+ standby version 2
+ standby 90 ip 10.{{NET_OCTET}}.90.1
+ standby 90 priority 100
+ standby 90 preempt
+ no shutdown
+!
+exit
+!
+! --- OSPF Area 0 ---
+router ospf 1
+ router-id 10.{{NET_OCTET}}.254.3
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ no passive-interface Vlan90
+ network 10.{{NET_OCTET}}.0.0 0.0.255.255 area 0
+exit
+!
+! --- Hardening SSH & Syslog ---
+logging host 10.0.100.33
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.{{NET_OCTET}}.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

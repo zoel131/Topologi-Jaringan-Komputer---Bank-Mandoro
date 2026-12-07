@@ -1,0 +1,131 @@
+! ============================================================
+! BANK MANDORO - KANTOR PUSAT
+! Device: BM-PUSAT-R2 (Cisco 2911 + 3x HWIC-2T slot 0/0, 0/1, 0/2)
+! Role: Edge Router Cadangan (ISP2, HSRP Standby VLAN 251, WAN Backup 5 Cabang)
+! ============================================================
+hostname BM-PUSAT-R2
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO. #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+interface Loopback0
+ ip address 10.0.254.12 255.255.255.255
+!
+! --- ISP Cadangan ---
+interface GigabitEthernet0/0
+ description ISP-CADANGAN
+ ip address 198.51.100.2 255.255.255.252
+ ip nat outside
+ no shutdown
+!
+! --- ASA Outside Segment (HSRP Standby) ---
+interface GigabitEthernet0/1
+ description KE-SW-EDGE-Fa0/2-HSRP-STANDBY
+ ip address 10.0.251.3 255.255.255.240
+ ip nat inside
+ standby version 2
+ standby 251 ip 10.0.251.1
+ standby 251 priority 100
+ standby 251 preempt
+ no shutdown
+!
+! --- Transit ke CORE2 ---
+interface GigabitEthernet0/2
+ description P2P-KE-CORE2-Gi0/1
+ ip address 10.255.0.6 255.255.255.252
+ no shutdown
+!
+! --- WAN Backup 5 Cabang (Aktif untuk seluruh 5 cabang) ---
+interface Serial0/0/0
+ description WAN-BACKUP-SLEMAN
+ ip address 10.255.1.5 255.255.255.252
+ clock rate 2000000
+ ip ospf cost 100
+ no shutdown
+!
+interface Serial0/0/1
+ description WAN-BACKUP-BANTUL
+ ip address 10.255.2.5 255.255.255.252
+ clock rate 2000000
+ ip ospf cost 100
+ no shutdown
+!
+interface Serial0/1/0
+ description WAN-BACKUP-GUNUNGKIDUL
+ ip address 10.255.3.5 255.255.255.252
+ clock rate 2000000
+ ip ospf cost 100
+ no shutdown
+!
+interface Serial0/1/1
+ description WAN-BACKUP-KULONPROGO
+ ip address 10.255.4.5 255.255.255.252
+ clock rate 2000000
+ ip ospf cost 100
+ no shutdown
+!
+interface Serial0/2/0
+ description WAN-BACKUP-KOTAYK
+ ip address 10.255.5.5 255.255.255.252
+ clock rate 2000000
+ ip ospf cost 100
+ no shutdown
+!
+! --- WAN Interbank Backup ---
+interface Serial0/2/1
+ description WAN-INTERBANK-BACKUP
+ ip address 10.255.100.5 255.255.255.252
+ clock rate 2000000
+ no shutdown
+!
+! --- Routing & OSPF Area 0 ---
+ip route 0.0.0.0 0.0.0.0 198.51.100.1
+ip route 10.0.252.10 255.255.255.255 10.0.251.4
+ip route 172.16.100.0 255.255.255.0 10.255.100.6 150
+!
+router ospf 1
+ router-id 10.0.254.12
+ network 10.0.254.12 0.0.0.0 area 0
+ network 10.255.0.4 0.0.0.3 area 0
+ network 10.255.1.4 0.0.0.3 area 0
+ network 10.255.2.4 0.0.0.3 area 0
+ network 10.255.3.4 0.0.0.3 area 0
+ network 10.255.4.4 0.0.0.3 area 0
+ network 10.255.5.4 0.0.0.3 area 0
+ network 10.255.100.4 0.0.0.3 area 0
+ redistribute static subnets metric 100
+ default-information originate
+!
+! --- NAT PAT & Static NAT Web DMZ ---
+access-list 101 permit ip 10.0.251.0 0.0.0.15 any
+ip nat inside source list 101 interface GigabitEthernet0/0 overload
+ip nat inside source static 10.0.252.10 198.51.100.10
+!
+! --- Hardening SSH & Syslog ---
+logging host 10.0.100.33
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.1.90.0 0.0.0.255
+access-list 99 permit 10.2.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 permit 10.4.90.0 0.0.0.255
+access-list 99 permit 10.5.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end

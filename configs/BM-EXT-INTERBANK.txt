@@ -1,0 +1,48 @@
+! ============================================================
+! BANK MANDORO - EKSTERNAL
+! Device: BM-EXT-INTERBANK (Cisco 2911 + 1x HWIC-2T slot 0/0)
+! Role: Router Gateway Eksternal (BI-FAST, Jaringan Kartu, ATM Bersama)
+! ============================================================
+hostname BM-EXT-INTERBANK
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Router Simulasi Interbank BANK MANDORO. #
+!
+ip domain-name interbank.mandoro.net
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+interface GigabitEthernet0/0
+ description KE-SW-INTERBANK-BIFAST-CARD-ATMBERSAMA
+ ip address 172.16.100.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Serial0/0/0
+ description WAN-INTERBANK-UTAMA-KE-R1
+ ip address 10.255.100.2 255.255.255.252
+ no shutdown
+!
+interface Serial0/0/1
+ description WAN-INTERBANK-BACKUP-KE-R2
+ ip address 10.255.100.6 255.255.255.252
+ no shutdown
+!
+ip route 10.0.0.0 255.0.0.0 10.255.100.1
+ip route 10.0.0.0 255.0.0.0 10.255.100.5 150
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

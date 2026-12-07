@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.pyc
+~$*.docx
+~$*.pptx
+*.tmp
+*.log
+*.bak

@@ -1,0 +1,152 @@
+! ============================================================
+! BANK MANDORO - KANTOR PUSAT
+! Device: BM-PUSAT-SW-ITSEC (Cisco 2960-24TT)
+! Role: Access Switch IT/NOC & Keamanan Fisik (CCTV, NVR, RFID, Alarm, Panic)
+! ============================================================
+hostname BM-PUSAT-SW-ITSEC
+!
+service password-encryption
+enable secret MandoroAdm!2026
+banner motd # PERINGATAN: Akses terbatas hanya untuk Admin IT/NOC BANK MANDORO. #
+!
+ip domain-name bankmandoro.co.id
+username admin privilege 15 secret MandoroSSH!2026
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+!
+spanning-tree mode rapid-pvst
+!
+ip dhcp snooping
+no ip dhcp snooping information option
+ip dhcp snooping vlan 50,120,160
+ip arp inspection vlan 50,120,160
+!
+vlan 50
+ name CCTV
+vlan 90
+ name MANAGEMENT
+vlan 99
+ name NATIVE
+vlan 120
+ name IT_NOC
+vlan 160
+ name ACCESS_ALARM
+exit
+!
+interface Vlan90
+ ip address 10.0.90.14 255.255.255.0
+ no shutdown
+!
+ip default-gateway 10.0.90.1
+!
+! --- Dual Uplink Trunk ke CORE1 & CORE2 ---
+interface GigabitEthernet0/1
+ description TRUNK-KE-CORE1-Fa0/3
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description TRUNK-KE-CORE2-Fa0/3
+ switchport mode trunk
+ switchport trunk native vlan 99
+ ip dhcp snooping trust
+ ip arp inspection trust
+ no shutdown
+!
+! --- Admin IT / NOC ---
+interface range FastEthernet0/1 - 2
+ description PC-IT-NOC
+ switchport mode access
+ switchport access vlan 120
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface FastEthernet0/3
+ description SPARE-PC-IT-NOC
+ switchport mode access
+ switchport access vlan 120
+ shutdown
+!
+! --- IP Camera (Versi Ringan Fa0/4-5; Fa0/6-11 disiapkan shutdown) ---
+interface range FastEthernet0/4 - 5
+ description IP-CAMERA
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+interface range FastEthernet0/6 - 11
+ description SPARE-IP-CAMERA
+ switchport mode access
+ switchport access vlan 50
+ shutdown
+!
+! --- NVR CCTV Pusat (IP Statik 10.0.50.10, DAI trust) ---
+interface FastEthernet0/12
+ description BM-PUSAT-NVR1
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ ip arp inspection trust
+ no shutdown
+!
+! --- Access Control RFID, Alarm/Sensor, Panic Button ---
+interface range FastEthernet0/13 - 15
+ description ACCESS-CONTROL-ALARM-PANIC
+ switchport mode access
+ switchport access vlan 160
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+!
+! --- Shutdown Port Tidak Terpakai ---
+interface range FastEthernet0/16 - 24
+ description UNUSED
+ shutdown
+!
+access-list 99 permit 10.0.120.0 0.0.0.255
+access-list 99 permit 10.0.90.0 0.0.0.255
+access-list 99 permit 10.1.90.0 0.0.0.255
+access-list 99 permit 10.2.90.0 0.0.0.255
+access-list 99 permit 10.3.90.0 0.0.0.255
+access-list 99 permit 10.4.90.0 0.0.0.255
+access-list 99 permit 10.5.90.0 0.0.0.255
+access-list 99 deny any
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ access-class 99 in
+ login local
+ transport input ssh
+!
+line vty 5 15
+ access-class 99 in
+ login local
+ transport input ssh
+!
+end
